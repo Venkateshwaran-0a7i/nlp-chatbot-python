@@ -6,16 +6,16 @@ import pandas as pd
 with open("data/intents.json") as f:
     intents = json.load(f)
 
-texts = []
+texxts = []
 labels = []
 
 for intent in intents["intents"]:
     for pattern in intent["patterns"]:
-        texts.append(pattern)
+        texxts.append(pattern)
         labels.append(intent["tag"])
 
 df = pd.DataFrame({
-    "text": texts,
+    "text": texxts,
     "label": labels
 })
 
